@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lücken in der Wissensdatenbank | Zion Tech Group</title>
+<meta name="description" content="Vergleichen Sie wiederkehrende Ticketthemen mit Themen, für die Ihr Team bereits einen passenden Artikel bestätigt hat. Fehlende Übereinstimmungen müssen geprüft werden; sie sind kein Beweis für einen fehlenden Artikel.">
+<link rel="canonical" href="https://ziontechgroup.com/knowledge-gap-finder/de/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/knowledge-gap-finder/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/knowledge-gap-finder/pt/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/knowledge-gap-finder/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/knowledge-gap-finder/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/knowledge-gap-finder/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/knowledge-gap-finder/">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/knowledge-gap-finder/compare.css">
+<script src="/knowledge-gap-finder/compare.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header><div class="wrap top"><a class="brand" href="/de/">Zion Tech Group</a><nav>
+<a href="/zion-app-network/projects-de.html#p-knowledge-gap-finder">Netzwerkverzeichnis</a>
+<a href="/de/discovery/#dq">Kostenloser Discovery</a></nav></div>
+<nav class="wrap languages" aria-label="Sprachen"><a href="/knowledge-gap-finder/" lang="en" hreflang="en">English</a><a href="/knowledge-gap-finder/pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/knowledge-gap-finder/es/" lang="es" hreflang="es">Español</a><a href="/knowledge-gap-finder/fr/" lang="fr" hreflang="fr">Français</a><a href="/knowledge-gap-finder/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></nav></header>
+<main class="wrap" id="main">
+<p class="eyebrow">Support und Dokumentation</p><h1>Lücken in der Wissensdatenbank</h1><p class="lead">Vergleichen Sie wiederkehrende Ticketthemen mit Themen, für die Ihr Team bereits einen passenden Artikel bestätigt hat. Fehlende Übereinstimmungen müssen geprüft werden; sie sind kein Beweis für einen fehlenden Artikel.</p>
+<details id="task-example" open><summary>Durchgerechnetes Beispiel</summary><p>Bei drei fiktiven Themen sind VPN-Einrichtung und Passwort-Zurücksetzen bereits abgedeckt. Der Offline-Drucker bleibt offen: 2 von 3 Themen sind bestätigt.</p></details>
+<div class="review">
+<form id="checker" hidden autocomplete="off" method="post" novalidate>
+<p id="instructions">Geben Sie ein Thema pro Zeile ein oder trennen Sie die Themen durch Kommas. Groß- und Kleinschreibung sowie zusätzliche Leerzeichen zählen nicht, Synonyme bleiben aber unterschiedlich.</p>
+<label for="topics">Wiederkehrende Ticketthemen</label><textarea id="topics" rows="4" maxlength="2000" aria-describedby="instructions"></textarea>
+<label for="known">Themen mit bestätigter Abdeckung</label><textarea id="known" rows="4" maxlength="2000" aria-describedby="instructions"></textarea>
+<p>Verwenden Sie allgemeine Themen, keine Tickettexte oder Kundendaten. Alles bleibt in diesem Tab.</p>
+<div class="controls"><button type="submit">Abdeckung prüfen</button><button type="button" id="reset">Beispiel wiederherstellen</button></div>
+<p id="notice" role="alert" hidden></p>
+</form>
+<section id="results" hidden tabindex="-1">
+<h2>Prüfung der Abdeckung</h2><p id="count" aria-live="polite"></p>
+<table><thead><tr><th scope="col">Thema</th><th scope="col">Status</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Prüfen Sie Themen ohne Übereinstimmung mit den Verantwortlichen für die Dokumentation, bevor Sie einen Artikel schreiben oder ändern.</p></section></div>
+<nav class="more"><a href="https://github.com/Zion-support/knowledge-gap-finder">Zion-Quellcode</a></nav>
+</main>
+<script id="labels" type="application/json">{"covered":"Abdeckung bestätigt","gap":"Abdeckung prüfen","missing":"Geben Sie mindestens ein wiederkehrendes Thema ein.","more":"Verwenden Sie höchstens 50 unterschiedliche Themen pro Liste.","count":"{covered} von {total} Themen bestätigt; {gap} zu prüfen."}</script>
+<script id="demo" type="application/json">["VPN einrichten\nDrucker offline\nPasswort zurücksetzen","VPN einrichten\nPasswort zurücksetzen"]</script>
+</body>
+</html>
