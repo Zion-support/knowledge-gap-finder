@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lacunas na base de conhecimento | Zion Tech Group</title>
+<meta name="description" content="Compare os temas recorrentes dos chamados com os temas que sua equipe já confirmou estarem cobertos por um artigo. A falta de correspondência pede revisão humana e não prova que falta um artigo.">
+<link rel="canonical" href="https://ziontechgroup.com/knowledge-gap-finder/pt/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/knowledge-gap-finder/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/knowledge-gap-finder/pt/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/knowledge-gap-finder/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/knowledge-gap-finder/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/knowledge-gap-finder/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/knowledge-gap-finder/">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/knowledge-gap-finder/compare.css">
+<script src="/knowledge-gap-finder/compare.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header><div class="wrap top"><a class="brand" href="/pt/">Zion Tech Group</a><nav>
+<a href="/zion-app-network/projects-pt.html#p-knowledge-gap-finder">Diretório da rede</a>
+<a href="/pt/discovery/#dq">Discovery gratuito</a></nav></div>
+<nav class="wrap languages" aria-label="Idiomas"><a href="/knowledge-gap-finder/" lang="en" hreflang="en">English</a><a href="/knowledge-gap-finder/pt/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a><a href="/knowledge-gap-finder/es/" lang="es" hreflang="es">Español</a><a href="/knowledge-gap-finder/fr/" lang="fr" hreflang="fr">Français</a><a href="/knowledge-gap-finder/de/" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main class="wrap" id="main">
+<p class="eyebrow">Suporte e documentação</p><h1>Lacunas na base de conhecimento</h1><p class="lead">Compare os temas recorrentes dos chamados com os temas que sua equipe já confirmou estarem cobertos por um artigo. A falta de correspondência pede revisão humana e não prova que falta um artigo.</p>
+<details id="task-example" open><summary>Exemplo preenchido</summary><p>Dos três temas fictícios, configuração de VPN e redefinição de senha têm cobertura confirmada. Impressora offline vai para revisão: 2 de 3 temas confirmados.</p></details>
+<div class="review">
+<form id="checker" hidden autocomplete="off" method="post" novalidate>
+<p id="instructions">Digite um tema por linha ou separe por vírgulas. A comparação ignora maiúsculas e espaços extras, mas não reconhece sinônimos.</p>
+<label for="topics">Temas recorrentes dos chamados</label><textarea id="topics" rows="4" maxlength="2000" aria-describedby="instructions"></textarea>
+<label for="known">Temas com cobertura confirmada</label><textarea id="known" rows="4" maxlength="2000" aria-describedby="instructions"></textarea>
+<p>Use temas genéricos, sem copiar chamados nem inserir dados de clientes. Tudo fica nesta aba.</p>
+<div class="controls"><button type="submit">Conferir cobertura</button><button type="button" id="reset">Restaurar exemplo</button></div>
+<p id="notice" role="alert" hidden></p>
+</form>
+<section id="results" hidden tabindex="-1">
+<h2>Verificação de cobertura</h2><p id="count" aria-live="polite"></p>
+<table><thead><tr><th scope="col">Tema</th><th scope="col">Situação</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Revise os temas sem correspondência com a pessoa responsável pela documentação antes de escrever ou alterar um artigo.</p></section></div>
+<nav class="more"><a href="https://github.com/Zion-support/knowledge-gap-finder">Código-fonte da Zion</a></nav>
+</main>
+<script id="labels" type="application/json">{"covered":"Cobertura confirmada","gap":"Revisar cobertura","missing":"Informe pelo menos um tema recorrente.","more":"Use até 50 temas distintos em cada lista.","count":"{covered} de {total} temas confirmados; {gap} para revisar."}</script>
+<script id="demo" type="application/json">["Configuração de VPN\nImpressora offline\nRedefinição de senha","Configuração de VPN\nRedefinição de senha"]</script>
+</body>
+</html>

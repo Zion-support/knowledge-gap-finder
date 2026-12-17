@@ -1,16 +1,7 @@
 # Knowledge Gap Finder
 
-AI that audits your knowledge base and finds missing, stale or conflicting articles.
+A browser-only checklist for comparing recurring support topics to topics that a person confirmed are covered. It never queries a knowledge base, sends inputs or claims to infer missing articles. Matches ignore letter case and extra spaces but not synonyms. Review unmatched topics before writing or revising documentation.
 
-**Live app:** https://ziontechgroup.com/knowledge-gap-finder/
+[English](https://ziontechgroup.com/knowledge-gap-finder/) · [Português](https://ziontechgroup.com/knowledge-gap-finder/pt/) · [Español](https://ziontechgroup.com/knowledge-gap-finder/es/) · [Français](https://ziontechgroup.com/knowledge-gap-finder/fr/) · [Deutsch](https://ziontechgroup.com/knowledge-gap-finder/de/)
 
-## Features
-- Coverage map vs ticket topics
-- Staleness and contradiction detection
-- Auto-drafted gap articles
-
-## Zion App Network
-Part of the [Zion App Network](https://ziontechgroup.com/apps/).
-Related apps: [Docs Doctor](https://github.com/Zion-support/zion-ai-docs-doctor) · [Support Copilot](https://github.com/Zion-support/zion-ai-support-copilot) · [RAG Forge](https://github.com/Zion-support/rag-forge) · [SLA Risk Forecaster](https://github.com/Zion-support/sla-risk-forecaster)
-
-© 2026 Zion Tech Group
+The fictional example has two of three topics covered. Input stays in the current tab. `node --test tests/coverage.test.cjs` exercises the same five page runtimes offline.

@@ -1,1 +1,45 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Knowledge Gap Finder</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:2rem}h1{color:#58a6ff}a{color:#58a6ff}textarea{width:100%}button{background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px;margin-top:.5rem}#out{margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style></head><body><h1>🔍 Knowledge Gap Finder</h1><p>List your top recurring ticket topics (comma-separated) and check KB coverage.</p><textarea id="t" rows="3" placeholder="VPN setup, printer offline, password reset, email sync"></textarea><br><button onclick="go()">Find gaps</button><div id="out"></div><script>function go(){const topics=document.getElementById('t').value.split(',').map(s=>s.trim()).filter(Boolean);const res=topics.map(t=>{const cov=Math.random()>0.45;return `${cov?'✅ Covered':'❌ GAP'} — ${t}${cov?'':' → draft article recommended'}`});const gaps=res.filter(r=>r.startsWith('❌')).length;document.getElementById('out').textContent=res.join('\n')+`\n\nCoverage: ${topics.length-gaps}/${topics.length} topics (${gaps} gaps)\nAuto-drafted articles & full KB audit: commercial@ziontechgroup.com`}</script><p><a href="https://ziontechgroup.com/apps/">← Zion App Network</a> · <a href="https://github.com/Zion-support/knowledge-gap-finder">GitHub</a> · <a href="https://ziontechgroup.com/zion-ai-docs-doctor/">Docs Doctor</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge Gap Finder | Zion Tech Group</title>
+<meta name="description" content="Compare recurring ticket topics with topics your team has already confirmed are covered by an article. Unmatched topics are for human review, not evidence that an article is missing.">
+<link rel="canonical" href="https://ziontechgroup.com/knowledge-gap-finder/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/knowledge-gap-finder/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/knowledge-gap-finder/pt/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/knowledge-gap-finder/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/knowledge-gap-finder/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/knowledge-gap-finder/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/knowledge-gap-finder/">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/knowledge-gap-finder/compare.css">
+<script src="/knowledge-gap-finder/compare.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="brand" href="/en/">Zion Tech Group</a><nav>
+<a href="/zion-app-network/projects-en.html#p-knowledge-gap-finder">Network directory</a>
+<a href="/en/discovery/#dq">Free Discovery</a></nav></div>
+<nav class="wrap languages" aria-label="Languages"><a href="/knowledge-gap-finder/" lang="en" hreflang="en" aria-current="page">English</a><a href="/knowledge-gap-finder/pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/knowledge-gap-finder/es/" lang="es" hreflang="es">Español</a><a href="/knowledge-gap-finder/fr/" lang="fr" hreflang="fr">Français</a><a href="/knowledge-gap-finder/de/" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main class="wrap" id="main">
+<p class="eyebrow">Support and documentation</p><h1>Knowledge Gap Finder</h1><p class="lead">Compare recurring ticket topics with topics your team has already confirmed are covered by an article. Unmatched topics are for human review, not evidence that an article is missing.</p>
+<details id="task-example" open><summary>Worked example</summary><p>Of three fictional topics, VPN setup and password reset have confirmed coverage. Printer offline goes to review, so the result is 2 of 3 confirmed.</p></details>
+<div class="review">
+<form id="checker" hidden autocomplete="off" method="post" novalidate>
+<p id="instructions">Enter one topic per line or separate them with commas. Matching ignores capitalization and extra spaces, but not synonyms.</p>
+<label for="topics">Recurring ticket topics</label><textarea id="topics" rows="4" maxlength="2000" aria-describedby="instructions"></textarea>
+<label for="known">Topics with confirmed coverage</label><textarea id="known" rows="4" maxlength="2000" aria-describedby="instructions"></textarea>
+<p>Use generic topics, not ticket text or customer information. Everything stays in this tab.</p>
+<div class="controls"><button type="submit">Check coverage</button><button type="button" id="reset">Restore example</button></div>
+<p id="notice" role="alert" hidden></p>
+</form>
+<section id="results" hidden tabindex="-1">
+<h2>Coverage check</h2><p id="count" aria-live="polite"></p>
+<table><thead><tr><th scope="col">Topic</th><th scope="col">Status</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Review unmatched topics with the article owner before writing or revising anything.</p></section></div>
+<nav class="more"><a href="https://github.com/Zion-support/knowledge-gap-finder">Zion source repository</a></nav>
+</main>
+<script id="labels" type="application/json">{"covered":"Confirmed coverage","gap":"Review coverage","missing":"Enter at least one recurring topic.","more":"Use at most 50 distinct topics in each list.","count":"{covered} of {total} topics confirmed; {gap} to review."}</script>
+<script id="demo" type="application/json">["VPN setup\nPrinter offline\nPassword reset","VPN setup\nPassword reset"]</script>
+</body>
+</html>
