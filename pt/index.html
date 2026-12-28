@@ -26,7 +26,7 @@
 <details id="task-example" open><summary>Exemplo preenchido</summary><p>Dos três temas fictícios, configuração de VPN e redefinição de senha têm cobertura confirmada. Impressora offline vai para revisão: 2 de 3 temas confirmados.</p></details>
 <div class="review">
 <form id="checker" hidden autocomplete="off" method="post" novalidate>
-<p id="instructions">Digite um tema por linha ou separe por vírgulas. A comparação ignora maiúsculas e espaços extras, mas não reconhece sinônimos.</p>
+<p id="instructions">Digite um tema por linha ou separe por vírgulas. A comparação ignora maiúsculas e espaços extras, mas não reconhece sinônimos. Entradas repetidas contam uma vez após a normalização. O resultado descreve temas distintos, não o volume nem a gravidade dos chamados.</p>
 <label for="topics">Temas recorrentes dos chamados</label><textarea id="topics" rows="4" maxlength="2000" aria-describedby="instructions"></textarea>
 <label for="known">Temas com cobertura confirmada</label><textarea id="known" rows="4" maxlength="2000" aria-describedby="instructions"></textarea>
 <p>Use temas genéricos, sem copiar chamados nem inserir dados de clientes. Tudo fica nesta aba.</p>
@@ -35,12 +35,14 @@
 </form>
 <section id="results" hidden tabindex="-1">
 <h2>Verificação de cobertura</h2><p id="count" aria-live="polite"></p>
+<p id="distinct-topic-note">Exemplo fictício: cinco registros de “configuração de VPN” e um de “impressora offline”, com apenas VPN confirmada, dão 1 de 2 temas distintos cobertos, não 5 de 6 chamados. Revise separadamente o ativo e o impacto real com o responsável de suporte; o resultado não determina prioridade, SLA ou autorização de envio de técnico.</p>
 <table><thead><tr><th scope="col">Tema</th><th scope="col">Situação</th></tr></thead><tbody id="rows"></tbody></table>
 <p>Revise os temas sem correspondência com a pessoa responsável pela documentação antes de escrever ou alterar um artigo.</p></section></div>
 <nav class="more"><a href="https://github.com/Zion-support/knowledge-gap-finder">Código-fonte da Zion</a></nav>
 <p id="excerpt-handoff"><a id="excerpt-demo" href="https://ziontechgroup.com/knowledge-base-copilot/index-pt-br.html#snippet-check" lang="pt-BR" hreflang="pt-BR">Experimente a busca literal de trechos de artigos</a>. Para revisão humana, use a demonstração separada somente com trechos públicos ou fictícios. Ela compara palavras literalmente, sem comprovar a ausência de um artigo. Nenhum tema ou resultado de cobertura é transferido.</p>
+<p id="triage-handoff"><a id="triage-example-link" href="https://ziontechgroup.com/ticket-triage-ai/index-pt-br.html#triage-example" lang="pt-BR" hreflang="pt-BR">Veja o exemplo fictício de escopo do chamado</a>.</p>
 </main>
-<script id="labels" type="application/json">{"covered":"Cobertura confirmada","gap":"Revisar cobertura","missing":"Informe pelo menos um tema recorrente.","more":"Use até 50 temas distintos em cada lista.","count":"{covered} de {total} temas confirmados; {gap} para revisar."}</script>
+<script id="labels" type="application/json">{"covered":"Cobertura confirmada","gap":"Revisar cobertura","missing":"Informe pelo menos um tema recorrente.","more":"Use até 50 temas distintos em cada lista.","count":"Temas distintos confirmados: {covered} de {total}; para revisar: {gap}."}</script>
 <script id="demo" type="application/json">["Configuração de VPN\nImpressora offline\nRedefinição de senha","Configuração de VPN\nRedefinição de senha"]</script>
 </body>
 </html>
