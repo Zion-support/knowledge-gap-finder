@@ -33,6 +33,15 @@ for (const [locale, lang] of Object.entries(locales)) {
     assert.match(html,/id="checker" hidden/);
     assert.ok(html.includes('/zion-app-network/projects-'+locale+'.html#p-knowledge-gap-finder'));
     assert.ok(html.includes('/'+locale+'/discovery/#dq'));
+    const suffix=locale==='en'?'':'index-'+(locale==='pt'?'pt-br':locale)+'.html';
+    const target='https://ziontechgroup.com/knowledge-base-copilot/'+suffix+'#snippet-check';
+    assert.ok(html.includes('id="excerpt-demo" href="'+target+'" lang="'+lang+'" hreflang="'+lang+'"'));
+    assert.equal((html.match(/id="excerpt-demo"/g)||[]).length,1);
+    assert.ok(read('README.md').includes(target));
+    assert.match(html,/<nav class="more"><a href="https:\/\/github.com\/Zion-support\/knowledge-gap-finder">[^<]+<\/a><\/nav>\n<p id="excerpt-handoff">/);
+    assert.ok(html.indexOf('id="excerpt-demo"')>html.indexOf('</form>'));
+    assert.ok(html.indexOf('id="excerpt-demo"')>html.indexOf('id="results"'));
+    assert.equal(new URL(target).search,'');
     for (const [lc, code] of Object.entries(locales)) {
       assert.ok(html.includes('hreflang="'+code+'" href="https://ziontechgroup.com'+route(lc)+'"'));
       assert.ok(html.includes('href="'+route(lc)+'" lang="'+code+'"'));
